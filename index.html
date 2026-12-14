@@ -14,35 +14,42 @@
 </head>
 <body>
 
-<div class="ribbon">Cierre de año 2026 · Gracias por construir con causa ✦</div>
+<div class="ribbon">Cierre de año 2026 · Gracias por construir con causa</div>
 
-<header class="hero">
-  <nav class="nav wrap">
-    <div class="logos"><span class="tw">truway</span><span class="x">×</span><img src="assets/stellar.png" alt="Stellar" class="st"></div>
-    <div class="nav-l"><a href="#ganadores">Ganadores</a><a href="#impacto">Impacto</a><a href="#tabla">Resultados</a></div>
-  </nav>
-
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><span class="spark">✦</span> Resultados oficiales · Diciembre 2026</span>
-      <h1>Código que ayuda a las fundaciones a <em>rendir cuentas</em></h1>
-      <p class="lead">En Legacy Ledger, 7 equipos construyeron sobre Stellar herramientas para que las ONG verifiquen a sus donantes y reciban donaciones con registro público. Estos son los resultados.</p>
-      <div class="hero-cta"><a class="btn" href="#buscar">Obtener mi reconocimiento</a><a class="btn ghost" href="#ganadores">Ver ganadores</a></div>
-    </div>
-    <form class="search" id="f">
-      <div class="search-h" id="buscar"><span class="tag">Para participantes</span><h2>Tu reconocimiento para LinkedIn</h2><p>Escribe tu usuario de GitHub. Generamos tu tarjeta con tus métricas reales del reto.</p></div>
-      <div class="row"><span class="at">github.com/</span><input id="u" autocomplete="off" spellcheck="false" placeholder="tu-usuario" aria-label="Usuario de GitHub"></div>
-      <button class="btn full">Generar mi tarjeta →</button>
-      <div class="err" id="err"></div>
-      <div class="mini"><b>18</b> constructores · <b>2.120</b> commits · <b>4</b> días</div>
+<section id="s-in" class="screen entry">
+  <div class="logos center"><span class="tw">truway</span><span class="x">×</span><img src="assets/stellar.png" alt="Stellar" class="st"></div>
+  <div class="entry-box">
+    <span class="eyebrow">Legacy Ledger · Resultados 2026</span>
+    <h1>¿Ganó tu <em>equipo</em>?</h1>
+    <p class="lead">Escribe tu usuario de GitHub y descúbrelo.</p>
+    <form id="f" class="entry-form">
+      <div class="row"><span class="at">github.com/</span><input id="u" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tu-usuario" aria-label="Usuario de GitHub" autofocus></div>
+      <button class="btn">Ver mi resultado</button>
     </form>
+    <div class="err" id="err"></div>
   </div>
-</header>
+  <p class="entry-foot">Truway × Comunidad JaveBlockchain · Escuela de Caballería, Bogotá</p>
+</section>
 
-<section id="mi" class="mi" hidden>
+<section id="s-wait" class="screen wait" hidden>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="wait-box">
+    <div class="ava-ring"><img id="w-ava" alt=""></div>
+    <div class="w-user" id="w-user"></div>
+    <div class="w-msg" id="w-msg" aria-live="polite"></div>
+    <div class="bar"><i id="w-bar"></i></div>
+  </div>
+</section>
+
+<div id="s-res" hidden>
+
+<section id="mi" class="mi">
   <div class="wrap">
-    <span class="eyebrow">Tu reconocimiento</span>
-    <h2 class="h2" id="mi-t"></h2>
+    <div class="reveal">
+      <span class="eyebrow" id="r-k"></span>
+      <h2 class="r-t" id="mi-t"></h2>
+      <p class="lead" id="r-s"></p>
+    </div>
     <div class="mi-grid">
       <div class="prev"><canvas id="c" width="1200" height="1200"></canvas></div>
       <div class="acc">
@@ -53,6 +60,16 @@
         <div class="post"><div class="post-h"><b>Texto para tu publicación</b><button type="button" id="cp">Copiar</button></div><textarea id="txt" rows="9"></textarea></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="ong">
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div class="wrap ong-in">
+    <span class="heart">♥</span>
+    <h2>Gracias a ti, vamos a poder ayudar a una <em>ONG colombiana</em></h2>
+    <p id="ong-p">Cada commit que hiciste en estos cuatro días sumó. Entre todos los equipos escribieron 2.120 commits y superaron la meta social del evento. Ese código abierto y esa meta se convierten en ayuda para una fundación en Colombia.</p>
+    <a class="btn light" href="#ganadores">Ver todos los resultados ↓</a>
   </div>
 </section>
 
@@ -109,18 +126,22 @@
 
 <footer><div class="wrap foot"><div class="logos"><span class="tw">truway</span><span class="x">×</span><img src="assets/stellar.png" alt="Stellar" class="st"></div><span>Truway × Comunidad JaveBlockchain · Escuela de Caballería, Bogotá · 3 al 6 de diciembre de 2026</span></div></footer>
 
+<div class="again"><button class="btn ghost" id="again">Buscar otro usuario</button></div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script>
 // Cielo de diciembre: estrellas que caen despacio, como nieve.
-(() => {
-  const c = document.getElementById("sky"), x = c.getContext("2d"), box = c.parentElement;
+document.querySelectorAll("#sky, .snow").forEach((c) => {
+  const x = c.getContext("2d"), box = c.parentElement;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let w, h, s = [];
   const r = () => { w = c.width = box.offsetWidth; h = c.height = box.offsetHeight; s = Array.from({ length: Math.min(90, w / 14) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + .4, v: Math.random() * .35 + .1, a: Math.random() * .6 + .2 })); };
   r(); addEventListener("resize", r);
   (function f() { x.clearRect(0, 0, w, h); for (const p of s) { p.y += p.v; p.x += Math.sin(p.y / 60) * .15; if (p.y > h) { p.y = -4; p.x = Math.random() * w; } x.globalAlpha = p.a; x.fillStyle = "#fff"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); } requestAnimationFrame(f); })();
-})();
+  new ResizeObserver(r).observe(box);
+});
 </script>
 </body>
 </html>

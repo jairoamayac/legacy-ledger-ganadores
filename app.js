@@ -39,7 +39,7 @@
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".p");
-    if (b) show(b.dataset.u, true);
+    if (b) show(b.dataset.u, false);
   });
 
   // ---------- Tarjeta ----------
@@ -138,16 +138,20 @@
   }
 
   let current = null;
-  async function show(u, scroll) {
-    const d = people[(u || "").trim().replace(/^@/, "").replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "").toLowerCase()];
-    $("#err").textContent = "";
-    if (!d) { $("#err").textContent = "No encontramos ese usuario entre los equipos. Revisa que sea el mismo GitHub con el que hiciste commits."; return; }
-    current = d;
-    $("#u").value = d.user;
-    history.replaceState(null, "", "?u=" + d.user);
-    $("#mi").hidden = false;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const screen = (id) => { ["s-in", "s-wait", "s-res"].forEach((s) => ($("#" + s).hidden = s !== id)); window.scrollTo({ top: 0, behavior: "instant" }); };
+  const find = (u) => people[(u || "").trim().replace(/^@/, "").replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "").toLowerCase()];
+
+  function fill(d) {
     const win = d.p && d.p.puesto === 1;
-    $("#mi-t").innerHTML = win ? `¡Felicitaciones, @${d.user}! 🏆` : d.p ? `Bien jugado, @${d.user}` : `Gracias por construir, @${d.user}`;
+    $("#r-k").textContent = d.p ? `Track ${d.p.track} · ${d.p.nombre}` : "Legacy Ledger 2026";
+    $("#mi-t").innerHTML = win ? "¡Ganaron! 🏆" : d.p ? `Quedaron en <em>${ord(d.p.puesto)} lugar</em>` : "Gracias por <em>construir</em>";
+    $("#r-s").textContent = win
+      ? `${d.p.nombre} es el primer lugar del track ${d.p.track} y se lleva ${evento.premio}. Felicitaciones, @${d.user}.`
+      : d.p
+        ? `Esta vez el primer puesto fue para otro equipo, pero lo que construyeron con ${d.p.nombre} ya es código abierto que una fundación puede usar. Gran trabajo, @${d.user}.`
+        : `Tus commits quedaron en el registro del evento. Gracias por sumarte, @${d.user}.`;
+    $("#ong-p").textContent = `Tus ${d.commits} commits sumaron. Entre todos los equipos escribieron ${evento.totalCommits.toLocaleString("es-CO")} commits y superaron la meta social del evento. Ese esfuerzo se convierte en ayuda para una fundación en Colombia.`;
     $("#stats").innerHTML = d.p
       ? `<div><b>${d.commits}</b>commits propios</div><div><b>${d.pct}%</b>del equipo</div><div><b>${d.teamCommits}</b>commits del equipo</div><div><b>${ord(d.p.puesto)}</b>lugar en ${d.p.track}</div>`
       : `<div><b>${d.commits}</b>commits propios</div><div><b>Participante</b>Legacy Ledger 2026</div>`;
@@ -156,13 +160,53 @@
     const certName = d.p ? (win ? `Ganador, track ${d.p.track} · Hackathon Legacy Ledger` : `${ord(d.p.puesto)} lugar, track ${d.p.track} · Hackathon Legacy Ledger`) : "Participante · Hackathon Legacy Ledger";
     $("#cert").href = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: certName, organizationName: "Truway", issueYear: "2026", issueMonth: "12", certUrl: url, certId: "LL2026-" + d.user });
     $("#share").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
-    if (scroll) $("#mi").scrollIntoView({ behavior: "smooth" });
-    await draw(d);
-    // Nombre real desde GitHub, si la API responde.
+  }
+
+  async function suspense(d) {
+    screen("s-wait");
+    $("#w-ava").src = avatar(d.user, 240);
+    $("#w-user").textContent = "@" + d.user;
+    const steps = ["Buscando tus commits en GitHub…", `Encontramos ${d.commits} commits tuyos…`, "Revisando el veredicto del jurado…", "Abriendo el sobre…"];
+    const bar = $("#w-bar"); bar.style.width = "0%";
+    for (let k = 0; k < steps.length; k++) {
+      const m = $("#w-msg"); m.classList.remove("in"); await sleep(120);
+      m.textContent = steps[k]; m.classList.add("in");
+      bar.style.width = ((k + 1) / steps.length) * 100 + "%";
+      await sleep(k === steps.length - 1 ? 1700 : 1300);
+    }
+  }
+
+  async function show(u, drama) {
+    const d = find(u);
+    $("#err").textContent = "";
+    if (!d) { $("#err").textContent = "No encontramos ese usuario entre los equipos. Revisa que sea el GitHub con el que hiciste commits."; return; }
+    current = d;
+    history.replaceState(null, "", "?u=" + d.user);
+    fill(d);
+    const drawing = draw(d);
+    if (drama) await suspense(d);
+    await drawing;
+    screen("s-res");
+    $("#s-res").classList.remove("pop"); void $("#s-res").offsetWidth; $("#s-res").classList.add("pop");
+    if (d.p && d.p.puesto === 1) confetti(); else if (drama) confetti(true);
     fetch("https://api.github.com/users/" + d.user).then((r) => r.ok && r.json()).then((j) => { if (j && j.name && current === d) draw(d, j.name); }).catch(() => {});
   }
 
+  function confetti(soft) {
+    const c = $("#confetti"), x = c.getContext("2d");
+    c.width = innerWidth; c.height = innerHeight;
+    const cols = ["#1E42D8", "#3863E7", "#AFC0FF", "#FFFFFF", "#F2C94C"];
+    const ps = Array.from({ length: soft ? 60 : 220 }, () => ({ x: c.width / 2 + (Math.random() - .5) * 200, y: c.height * .35, vx: (Math.random() - .5) * 16, vy: Math.random() * -16 - 4, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .3, col: cols[(Math.random() * cols.length) | 0] }));
+    let t = 0;
+    (function f() {
+      x.clearRect(0, 0, c.width, c.height);
+      ps.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .99; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.col; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (++t < 220) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+
   $("#f").addEventListener("submit", (e) => { e.preventDefault(); show($("#u").value, true); });
+  $("#again").addEventListener("click", () => { history.replaceState(null, "", location.pathname); $("#u").value = ""; screen("s-in"); $("#u").focus(); });
   $("#dl").addEventListener("click", () => {
     try {
       const a = document.createElement("a");
@@ -172,5 +216,5 @@
   $("#cp").addEventListener("click", (e) => { navigator.clipboard.writeText($("#txt").value); e.target.textContent = "¡Copiado!"; setTimeout(() => (e.target.textContent = "Copiar"), 1500); });
 
   const q = new URLSearchParams(location.search).get("u");
-  if (q) show(q, true);
+  if (q) show(q, false);
 })();
