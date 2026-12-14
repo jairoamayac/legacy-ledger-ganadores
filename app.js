@@ -43,92 +43,136 @@
   });
 
   // ---------- Tarjeta ----------
-  const cv = $("#c"), ctx = cv.getContext("2d"), W = 1200, H = 1200;
+  const cv = $("#c"), ctx = cv.getContext("2d");
+  const FMT = { li: { w: 1080, h: 1350, name: "linkedin" }, story: { w: 1080, h: 1920, name: "historia-ig" } };
+  let fmt = "li", W = 1080, H = 1350, lastName = null;
   const load = (src, cors) => new Promise((ok) => {
     const i = new Image();
     if (cors) i.crossOrigin = "anonymous";
     i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src;
   });
-  const logos = Promise.all([null, load("assets/stellar.png")]);
-
-  function wrap(text, x, y, maxW, lh, maxLines = 3) {
-    const words = text.split(" "); let line = "", n = 0;
-    for (const w of words) {
-      const t = line ? line + " " + w : w;
-      if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; if (++n >= maxLines - 1) break; }
-      else line = t;
-    }
-    ctx.fillText(line, x, y); return y;
-  }
+  const stellar = load("assets/stellar.png");
+  const avCache = {};
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+  function lines(text, maxW) {
+    const out = []; let line = "";
+    for (const w of text.split(" ")) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    out.push(line); return out;
+  }
+  function rand(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
 
   async function draw(d, nombre) {
+    if (nombre) lastName = nombre;
     await document.fonts.ready;
-    const win = d.p && d.p.puesto === 1, oro = "#AFC0FF";
-    ctx.clearRect(0, 0, W, H);
+    ({ w: W, h: H } = FMT[fmt]); cv.width = W; cv.height = H;
+    const S = fmt === "story", win = d.p && d.p.puesto === 1, cx = W / 2;
+    const LIGHT = "#AFC0FF", INK = "#F2F2F0", GOLD = "#F2C94C";
+
+    // Fondo
     ctx.fillStyle = "#040B24"; ctx.fillRect(0, 0, W, H);
-    let g = ctx.createRadialGradient(1050, 80, 0, 1050, 80, 900);
-    g.addColorStop(0, "rgba(30,66,216,.9)"); g.addColorStop(1, "rgba(30,66,216,0)");
+    let g = ctx.createRadialGradient(cx, H * .2, 0, cx, H * .2, W * .9);
+    g.addColorStop(0, win ? "rgba(56,99,231,.95)" : "rgba(30,66,216,.8)"); g.addColorStop(1, "rgba(30,66,216,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    g = ctx.createRadialGradient(0, H, 0, 0, H, 700);
-    g.addColorStop(0, win ? "rgba(56,99,231,.55)" : "rgba(30,66,216,.35)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    g = ctx.createRadialGradient(cx, H, 0, cx, H, W * .8);
+    g.addColorStop(0, "rgba(30,66,216,.35)"); g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // L gigante
-    ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.font = "400 520px Manrope"; ctx.fillText("❄", 760, 620);
-    for (let i = 0; i < 70; i++) { ctx.globalAlpha = Math.random() * .5 + .1; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(Math.random() * W, Math.random() * H, Math.random() * 2 + .5, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
-    // Borde
-    rr(24, 24, W - 48, H - 48, 40); ctx.strokeStyle = win ? "rgba(175,192,255,.55)" : "rgba(255,255,255,.14)"; ctx.lineWidth = 3; ctx.stroke();
+    // Retícula suave
+    ctx.strokeStyle = "rgba(255,255,255,.035)"; ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // Nieve fija (misma en cada dibujo)
+    const R = rand(d.user.length * 7919 + 13);
+    for (let i = 0; i < (S ? 120 : 90); i++) { ctx.globalAlpha = R() * .55 + .1; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(R() * W, R() * H, R() * 2.2 + .4, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+
+    ctx.textAlign = "center";
+    let y = S ? 190 : 70;
 
     // Logos
-    const [tw, st] = await logos;
-    ctx.fillStyle = "#F2F2F0"; ctx.font = "800 46px Manrope"; ctx.fillText("truway", 80, 120);
-    ctx.globalAlpha = .5; ctx.font = "500 30px Manrope"; ctx.fillText("×", 248, 116); ctx.globalAlpha = 1;
-    if (st) ctx.drawImage(st, 284, 84, 168, 42);
-    ctx.fillStyle = "rgba(242,242,240,.6)"; ctx.font = "700 22px Manrope"; ctx.textAlign = "right";
-    ctx.fillText("BOGOTÁ · DICIEMBRE 2026", W - 80, 112); ctx.textAlign = "left";
+    const st = await stellar;
+    ctx.font = "800 44px Manrope"; const tww = ctx.measureText("truway").width;
+    const lw = tww + 50 + 150, lx = cx - lw / 2;
+    ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.fillText("truway", lx, y + 34);
+    ctx.globalAlpha = .45; ctx.font = "500 28px Manrope"; ctx.fillText("×", lx + tww + 14, y + 30); ctx.globalAlpha = 1;
+    if (st) ctx.drawImage(st, lx + tww + 50, y + 2, 150, 37.5);
+    ctx.textAlign = "center";
+    y += S ? 120 : 92;
 
     // Insignia
-    const badge = !d.p ? "PARTICIPANTE" : win ? `🏆 GANADOR · TRACK ${d.p.track.toUpperCase()}` : `${ord(d.p.puesto)} LUGAR · TRACK ${d.p.track.toUpperCase()}`;
-    ctx.font = "800 24px Manrope"; const bw = ctx.measureText(badge).width + 48;
-    rr(80, 190, bw, 56, 28); ctx.fillStyle = win ? "#F2F2F0" : "#1E42D8"; ctx.fill();
-    ctx.fillStyle = win ? "#040B24" : "#fff"; ctx.fillText(badge, 104, 227);
+    const badge = !d.p ? "PARTICIPANTE" : win ? `🏆  GANADOR · ${d.p.track.toUpperCase()}` : `${ord(d.p.puesto)} LUGAR · ${d.p.track.toUpperCase()}`;
+    ctx.font = "800 24px Manrope"; const bw = ctx.measureText(badge).width + 56;
+    rr(cx - bw / 2, y, bw, 58, 29); ctx.fillStyle = win ? GOLD : "rgba(255,255,255,.1)"; ctx.fill();
+    if (!win) { ctx.strokeStyle = "rgba(175,192,255,.5)"; ctx.lineWidth = 2; ctx.stroke(); }
+    ctx.fillStyle = win ? "#1A1400" : INK; ctx.fillText(badge, cx, y + 38);
+    y += S ? 110 : 92;
 
-    // Avatar + nombre
-    const av = await load(avatar(d.user, 320), true), ax = 80, ay = 300, as = 150;
-    ctx.save(); ctx.beginPath(); ctx.arc(ax + as / 2, ay + as / 2, as / 2, 0, Math.PI * 2); ctx.clip();
-    if (av) ctx.drawImage(av, ax, ay, as, as);
-    else { ctx.fillStyle = "#1E42D8"; ctx.fillRect(ax, ay, as, as); ctx.fillStyle = "#fff"; ctx.font = "700 64px Manrope"; ctx.textAlign = "center"; ctx.fillText(d.user[0].toUpperCase(), ax + as / 2, ay + 98); ctx.textAlign = "left"; }
+    // Avatar con anillo
+    const as = S ? 260 : 190, ar = as / 2, ay = y + ar;
+    const av = avCache[d.user] || (avCache[d.user] = await load(avatar(d.user, 460), true));
+    const ring = ctx.createLinearGradient(cx - ar, ay - ar, cx + ar, ay + ar);
+    if (win) { ring.addColorStop(0, GOLD); ring.addColorStop(1, "#FFF3C4"); } else { ring.addColorStop(0, "#1E42D8"); ring.addColorStop(1, LIGHT); }
+    ctx.beginPath(); ctx.arc(cx, ay, ar + 12, 0, 7); ctx.fillStyle = ring; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, ay, ar + 4, 0, 7); ctx.fillStyle = "#040B24"; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, ay, ar, 0, 7); ctx.clip();
+    if (av) ctx.drawImage(av, cx - ar, ay - ar, as, as);
+    else { ctx.fillStyle = "#1E42D8"; ctx.fillRect(cx - ar, ay - ar, as, as); ctx.fillStyle = "#fff"; ctx.font = `800 ${as * .45}px Manrope`; ctx.fillText(d.user[0].toUpperCase(), cx, ay + as * .16); }
     ctx.restore();
-    ctx.beginPath(); ctx.arc(ax + as / 2, ay + as / 2, as / 2 + 4, 0, Math.PI * 2); ctx.strokeStyle = win ? oro : "rgba(255,255,255,.3)"; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = "#F2F2F0"; ctx.font = "800 60px Manrope";
-    let nm = nombre || "@" + d.user; while (ctx.measureText(nm).width > 820) nm = nm.slice(0, -2);
-    ctx.fillText(nm, 262, 372);
-    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.font = "500 28px ui-monospace, Menlo, monospace"; ctx.fillText("github.com/" + d.user, 264, 420);
+    y += as + (S ? 90 : 64);
+
+    // Nombre
+    ctx.fillStyle = INK; ctx.font = `800 ${S ? 64 : 54}px Manrope`;
+    let nm = lastName || "@" + d.user; while (ctx.measureText(nm).width > W - 160) nm = nm.slice(0, -2);
+    ctx.fillText(nm, cx, y);
+    y += S ? 52 : 44;
+    ctx.fillStyle = "rgba(242,242,240,.55)"; ctx.font = `500 ${S ? 30 : 26}px ui-monospace, Menlo, monospace`; ctx.fillText("github.com/" + d.user, cx, y);
+    y += S ? 130 : 98;
 
     // Titular
-    ctx.fillStyle = "#F2F2F0"; ctx.font = "800 92px Manrope"; ctx.fillText(win ? "Ganó" : d.p ? "Construyó" : "Construyó en", 80, 590);
-    ctx.fillStyle = oro; ctx.font = "italic 400 112px 'Instrument Serif'"; ctx.fillText("Legacy Ledger", 80, 696);
-    ctx.fillStyle = "rgba(255,255,255,.82)"; ctx.font = "500 30px Manrope";
-    const sub = d.p ? `con ${d.p.nombre}, un proyecto sobre Stellar para el reto de Truway.` : "el hackathon de Truway × Comunidad JaveBlockchain sobre Stellar.";
-    const yEnd = wrap(sub, 80, 750, 1000, 42, 2);
+    ctx.fillStyle = INK; ctx.font = `800 ${S ? 96 : 78}px Manrope`;
+    ctx.fillText(win ? "Ganó" : d.p ? `Quedó ${ord(d.p.puesto)} en` : "Construyó en", cx, y);
+    y += S ? 120 : 92;
+    ctx.fillStyle = win ? GOLD : LIGHT; ctx.font = `italic 400 ${S ? 150 : 124}px 'Instrument Serif'`; ctx.fillText("Legacy Ledger", cx, y);
+    y += S ? 80 : 54;
 
-    // Métricas
+    // Proyecto
+    if (d.p) {
+      ctx.font = `700 ${S ? 32 : 27}px Manrope`;
+      const ls = lines(`con ${d.p.nombre}`, W - 220);
+      ctx.fillStyle = "rgba(242,242,240,.85)";
+      ls.slice(0, 2).forEach((l) => { ctx.fillText(l, cx, y); y += S ? 44 : 38; });
+    }
+    y += S ? 50 : 20;
+
+    // Métricas en 2x2
     const m = d.p
       ? [[d.commits, "commits propios"], [d.pct + "%", "del equipo"], [d.teamCommits, "commits del equipo"], [ord(d.p.puesto), "de " + proyectos.filter((x) => x.track === d.p.track).length + " equipos"]]
       : [[d.commits, "commits propios"], [evento.totalCommits.toLocaleString("es-CO"), "commits del evento"], ["4", "días"], ["2", "tracks"]];
-    const top = Math.max(yEnd + 50, 830), cw = 236, gap = 18;
+    const gap = 18, cw = (W - 160 - gap) / 2, ch = S ? 180 : 132;
     m.forEach(([v, l], i) => {
-      const x = 80 + i * (cw + gap);
-      rr(x, top, cw, 170, 28); ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = i === 0 ? oro : "#F2F2F0"; ctx.font = "800 62px Manrope"; ctx.fillText(String(v), x + 26, top + 92);
-      ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = "600 22px Manrope"; ctx.fillText(l, x + 28, top + 138);
+      const x = 80 + (i % 2) * (cw + gap), yy = y + Math.floor(i / 2) * (ch + gap);
+      rr(x, yy, cw, ch, 28); ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = i === 0 ? (win ? GOLD : LIGHT) : INK; ctx.font = `800 ${S ? 84 : 64}px Manrope`; ctx.fillText(String(v), x + cw / 2, yy + ch * .55);
+      ctx.fillStyle = "rgba(242,242,240,.65)"; ctx.font = `700 ${S ? 26 : 22}px Manrope`; ctx.fillText(l, x + cw / 2, yy + ch * .82);
     });
+    y += ch * 2 + gap + (S ? 100 : 62);
+
+    // Causa
+    const cause = "♥  Código con causa para una ONG colombiana";
+    ctx.font = `800 ${S ? 30 : 25}px Manrope`; const cwid = ctx.measureText(cause).width + 64;
+    rr(cx - cwid / 2, y - (S ? 46 : 40), cwid, S ? 72 : 62, 36); ctx.fillStyle = "#1E42D8"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText(cause, cx, y + (S ? 2 : 1));
 
     // Pie
-    ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = "600 22px Manrope";
-    ctx.fillText(`${evento.fechas} · ${evento.lugar}`, 80, H - 82);
-    ctx.textAlign = "right"; ctx.fillStyle = oro; ctx.fillText("Código abierto para fundaciones", W - 80, H - 82); ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(242,242,240,.5)"; ctx.font = `600 ${S ? 26 : 22}px Manrope`;
+    ctx.fillText(`${evento.fechas} · ${evento.lugar}`, cx, Math.min(H - 40, y + (S ? 90 : 66)));
+    ctx.textAlign = "left";
   }
+
+  document.querySelectorAll(".fmt button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".fmt button").forEach((x) => x.classList.toggle("on", x === b));
+    fmt = b.dataset.f; $(".prev").classList.toggle("tall", fmt === "story");
+    if (current) draw(current);
+  }));
 
   function postText(d) {
     const url = SITE + "?u=" + d.user, tags = "#Stellar #Blockchain #Hackathon #Truway #Soroban #Bogotá";
@@ -180,7 +224,7 @@
     const d = find(u);
     $("#err").textContent = "";
     if (!d) { $("#err").textContent = "No encontramos ese usuario entre los equipos. Revisa que sea el GitHub con el que hiciste commits."; return; }
-    current = d;
+    current = d; lastName = null;
     history.replaceState(null, "", "?u=" + d.user);
     fill(d);
     const drawing = draw(d);
@@ -210,7 +254,7 @@
   $("#dl").addEventListener("click", () => {
     try {
       const a = document.createElement("a");
-      a.download = `legacy-ledger-${current.user}.png`; a.href = cv.toDataURL("image/png"); a.click();
+      a.download = `legacy-ledger-${current.user}-${FMT[fmt].name}.png`; a.href = cv.toDataURL("image/png"); a.click();
     } catch { alert("No se pudo generar la imagen. Toma una captura de la tarjeta."); }
   });
   $("#cp").addEventListener("click", (e) => { navigator.clipboard.writeText($("#txt").value); e.target.textContent = "¡Copiado!"; setTimeout(() => (e.target.textContent = "Copiar"), 1500); });
