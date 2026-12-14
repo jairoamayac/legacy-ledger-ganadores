@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legacy Ledger · Ganadores 2026</title>
+<meta name="description" content="Resultados del hackathon Legacy Ledger: código abierto sobre Stellar para que las fundaciones reciban y rindan cuentas de cada donación.">
+<meta property="og:title" content="Legacy Ledger · Ganadores 2026">
+<meta property="og:description" content="Busca tu usuario de GitHub y descarga tu reconocimiento para LinkedIn.">
+<meta name="theme-color" content="#F2F2F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="ribbon">Cierre de año 2026 · Gracias por construir con causa ✦</div>
+
+<header class="hero">
+  <nav class="nav wrap">
+    <div class="logos"><span class="tw">truway</span><span class="x">×</span><img src="assets/stellar.png" alt="Stellar" class="st"></div>
+    <div class="nav-l"><a href="#ganadores">Ganadores</a><a href="#impacto">Impacto</a><a href="#tabla">Resultados</a></div>
+  </nav>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="spark">✦</span> Resultados oficiales · Diciembre 2026</span>
+      <h1>Código que ayuda a las fundaciones a <em>rendir cuentas</em></h1>
+      <p class="lead">En Legacy Ledger, 7 equipos construyeron sobre Stellar herramientas para que las ONG verifiquen a sus donantes y reciban donaciones con registro público. Estos son los resultados.</p>
+      <div class="hero-cta"><a class="btn" href="#buscar">Obtener mi reconocimiento</a><a class="btn ghost" href="#ganadores">Ver ganadores</a></div>
+    </div>
+    <form class="search" id="f">
+      <div class="search-h" id="buscar"><span class="tag">Para participantes</span><h2>Tu reconocimiento para LinkedIn</h2><p>Escribe tu usuario de GitHub. Generamos tu tarjeta con tus métricas reales del reto.</p></div>
+      <div class="row"><span class="at">github.com/</span><input id="u" autocomplete="off" spellcheck="false" placeholder="tu-usuario" aria-label="Usuario de GitHub"></div>
+      <button class="btn full">Generar mi tarjeta →</button>
+      <div class="err" id="err"></div>
+      <div class="mini"><b>18</b> constructores · <b>2.120</b> commits · <b>4</b> días</div>
+    </form>
+  </div>
+</header>
+
+<section id="mi" class="mi" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Tu reconocimiento</span>
+    <h2 class="h2" id="mi-t"></h2>
+    <div class="mi-grid">
+      <div class="prev"><canvas id="c" width="1200" height="1200"></canvas></div>
+      <div class="acc">
+        <div class="stats" id="stats"></div>
+        <button class="btn full" id="dl">Descargar imagen</button>
+        <a class="btn alt full" id="cert" target="_blank" rel="noopener">Agregar certificación a LinkedIn</a>
+        <a class="btn ghost full" id="share" target="_blank" rel="noopener">Compartir enlace en LinkedIn</a>
+        <div class="post"><div class="post-h"><b>Texto para tu publicación</b><button type="button" id="cp">Copiar</button></div><textarea id="txt" rows="9"></textarea></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="ganadores">
+    <span class="eyebrow">Primer lugar por track · 75 USDC</span>
+    <h2 class="h2">Los ganadores</h2>
+    <div class="win" id="win"></div>
+  </section>
+</main>
+
+<section class="impact" id="impacto"><canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow dark">Código con causa</span>
+    <h2 class="h2">Para las organizaciones que hacen el bien</h2>
+    <p class="lead">Las fundaciones necesitan probar a sus donantes a dónde va cada peso. Los equipos atacaron los dos problemas que más les cuestan: saber quién dona y recibir el dinero sin fricción, con un registro que cualquiera puede verificar.</p>
+    <div class="imp-grid">
+      <div class="imp"><b>2.120</b><span>commits de código abierto</span><p>Todo el trabajo es público en GitHub y cualquier fundación lo puede reutilizar.</p></div>
+      <div class="imp"><b>4</b><span>soluciones de verificación</span><p>KYC de donantes y KYB de fundaciones con estándares de Stellar.</p></div>
+      <div class="imp"><b>3</b><span>pasarelas de donación</span><p>Donar en pesos y que el aporte quede registrado en la tesorería de la fundación.</p></div>
+      <div class="imp hl"><b>16×</b><span>la meta social</span><p>La meta era 130 commits para desbloquear una donación de 200 USDC a una fundación. Se superó con creces.</p></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="sec" id="tabla">
+    <span class="eyebrow">Resultados completos</span>
+    <h2 class="h2">Todos los equipos</h2>
+    <div id="tabla"></div>
+    <p class="nota">Toca cualquier perfil para ver su tarjeta. Commits personales en la rama main durante el reto, sin merges ni bots.</p>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">Cómo se calificó</span>
+    <h2 class="h2">Criterios de evaluación</h2>
+    <div class="rub">
+      <div><b>25</b><span>Respuesta al reto de Truway</span></div>
+      <div><b>25</b><span>Calidad técnica y estándares de Stellar</span></div>
+      <div><b>20</b><span>Producto y demo</span></div>
+      <div><b>15</b><span>Integración con Truway</span></div>
+      <div><b>15</b><span>Trabajo en equipo e historial</span></div>
+    </div>
+    <p class="nota">La cantidad de commits no suma puntos por sí sola: se valoró la constancia y la participación de todo el equipo. Se evaluó el estado de cada repositorio al cierre del reto, domingo 6 de diciembre a las 11:59 p. m.</p>
+  </section>
+
+  <section class="thanks">
+    <span class="spark big">✦</span>
+    <h2>Felices fiestas y gracias por construir</h2>
+    <p>A todos los equipos que pasaron sus días en la Escuela de Caballería escribiendo código para las fundaciones: nos vemos en 2027.</p>
+    <a class="btn" href="https://www.thebafnetwork.com/hackathons/co/legacy-ledger/leaderboard" target="_blank" rel="noopener">Ver leaderboard</a>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><div class="logos"><span class="tw">truway</span><span class="x">×</span><img src="assets/stellar.png" alt="Stellar" class="st"></div><span>Truway × Comunidad JaveBlockchain · Escuela de Caballería, Bogotá · 3 al 6 de diciembre de 2026</span></div></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// Cielo de diciembre: estrellas que caen despacio, como nieve.
+(() => {
+  const c = document.getElementById("sky"), x = c.getContext("2d"), box = c.parentElement;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w, h, s = [];
+  const r = () => { w = c.width = box.offsetWidth; h = c.height = box.offsetHeight; s = Array.from({ length: Math.min(90, w / 14) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + .4, v: Math.random() * .35 + .1, a: Math.random() * .6 + .2 })); };
+  r(); addEventListener("resize", r);
+  (function f() { x.clearRect(0, 0, w, h); for (const p of s) { p.y += p.v; p.x += Math.sin(p.y / 60) * .15; if (p.y > h) { p.y = -4; p.x = Math.random() * w; } x.globalAlpha = p.a; x.fillStyle = "#fff"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); } requestAnimationFrame(f); })();
+})();
+</script>
+</body>
+</html>

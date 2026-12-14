@@ -1,0 +1,131 @@
+/* Estilo de truway.xyz con la regla 60-30-10
+   60 %  base    #F2F2F0 / #FFFFFF  marfil y blanco (fondos)
+   30 %  tinta   #040B24 / #111318  azul noche (texto, bandas oscuras)
+   10 %  acento  #1E42D8            azul Truway (CTA, cifras, cursivas) */
+:root{
+  --bg:#F2F2F0;--paper:#FFFFFF;--line:#E2E3E8;--line-2:#CDD0DA;
+  --ink:#111318;--ink-2:#3F4249;--muted:#585B62;--navy:#040B24;--navy-2:#06154D;
+  --blue:#1E42D8;--blue-2:#3863E7;--blue-ink:#243CA6;--blue-soft:#E8EDFF;
+  --gold:#C99A2E;
+  --shadow:0 1px 2px rgba(17,19,24,.06),0 12px 32px -12px rgba(17,19,24,.18);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--blue-ink);letter-spacing:-.01em}
+
+.ribbon{background:var(--navy);color:#F2F2F0;text-align:center;font-weight:700;font-size:13px;padding:10px 16px}
+.ribbon:before{content:"❄  "}
+
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;font:700 15px Manrope;padding:14px 24px;border-radius:9999px;background:var(--blue);color:#fff;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 10px 24px -12px rgba(30,66,216,.8)}
+.btn:hover{background:var(--blue-2);transform:translateY(-1px)}
+.btn.dark{background:var(--ink);box-shadow:0 10px 24px -12px rgba(17,19,24,.6)}.btn.dark:hover{background:#000}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}.btn.ghost:hover{border-color:var(--ink)}
+.btn.alt{background:var(--ink);box-shadow:none}.btn.alt:hover{background:#000}
+.btn.full{width:100%}
+.btn:focus-visible,.p:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.h2{font-size:clamp(34px,4.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:12px 0 32px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:640px;margin:0}
+.spark{color:var(--blue)}
+
+/* Hero: degradado azul difuminado como truway.xyz */
+.hero{padding:0 0 96px;background:
+  radial-gradient(45% 55% at 78% 30%,rgba(30,66,216,.30),transparent 70%),
+  radial-gradient(40% 50% at 15% 10%,rgba(56,99,231,.18),transparent 70%),var(--bg)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 18px 12px 24px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-radius:9999px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:5;max-width:1072px}
+.nav-l{display:flex;gap:24px;font-weight:600;font-size:14.5px;align-items:center}.nav-l a{text-decoration:none}.nav-l a:hover{color:var(--blue)}
+.logos{display:flex;align-items:center;gap:10px}.tw{font-weight:800;font-size:24px;letter-spacing:-.04em}.x{color:var(--muted)}.st{height:20px;filter:invert(1)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:56px;align-items:center;padding-top:72px}
+h1{font-size:clamp(44px,6.2vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:16px 0 22px}
+h1 em{font-size:1.08em}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+
+.search{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.search-h h2{font-size:26px;font-weight:800;letter-spacing:-.025em;margin:12px 0 6px;line-height:1.1}
+.search-h p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--blue-ink);padding:6px 12px;border-radius:9999px;font-size:12px;font-weight:800}
+.row{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:9999px;padding:0 20px;height:56px;transition:border-color .15s}
+.row:focus-within{border-color:var(--blue);background:var(--paper)}
+.at{color:var(--muted);font:500 15px ui-monospace,Menlo,monospace}
+.row input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:600 16px ui-monospace,Menlo,monospace;height:100%}
+.err{color:#B42318;font-size:14px;font-weight:600}.err:empty{display:none}
+.mini{font-size:13.5px;color:var(--muted);text-align:center}.mini b{color:var(--ink)}
+
+/* Mi tarjeta */
+.mi{padding:80px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mi-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
+.prev canvas{width:100%;height:auto;border-radius:24px;display:block;box-shadow:0 30px 60px -28px rgba(4,11,36,.55)}
+.acc{display:flex;flex-direction:column;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.stats div{padding:18px;border-radius:20px;background:var(--bg);border:1px solid var(--line);font-size:13.5px;color:var(--muted);font-weight:600}
+.stats b{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--ink)}
+.stats div:first-child b{color:var(--blue)}
+.post{margin-top:6px;border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:16px}
+.post-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px}
+.post-h button{background:var(--ink);color:#fff;border:0;border-radius:9999px;padding:7px 14px;font:700 12.5px Manrope;cursor:pointer}
+.post textarea{width:100%;background:none;border:0;color:var(--ink-2);font:14px/1.55 Manrope;resize:vertical;outline:0}
+
+/* Ganadores */
+.sec{padding:104px 0 0}
+.win{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;padding:34px;border-radius:28px;background:var(--navy);color:#F2F2F0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(4,11,36,.6)}
+.card:after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgba(30,66,216,.75),transparent 70%)}
+.card>*{position:relative;z-index:1}
+.card .tr{font-size:12px;letter-spacing:.16em;font-weight:700;color:rgba(242,242,240,.6);text-transform:uppercase}
+.card h4{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:18px 0 0}
+.card p{color:rgba(242,242,240,.75);font-size:15.5px;margin:16px 0 0;max-width:440px}
+.prize{display:inline-flex;align-items:center;gap:6px;background:#F2F2F0;color:var(--navy);font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:9999px;margin-bottom:18px}
+.prize:before{content:"🏆"}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.p{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:9999px;border:1px solid var(--line);background:var(--paper);font:700 13px Manrope;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s}
+.p:hover{border-color:var(--blue);transform:translateY(-1px)}.p img{width:26px;height:26px;border-radius:50%;background:var(--line)}.p small{color:var(--blue);font-weight:800}
+.card .p{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#F2F2F0}.card .p small{color:#AFC0FF}.card .p:hover{border-color:#fff}
+
+/* Banda de impacto: azul noche con nieve */
+.impact{margin-top:120px;padding:104px 0;background:var(--navy);color:#F2F2F0;position:relative;overflow:hidden}
+.impact:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 85% 0%,rgba(30,66,216,.55),transparent 70%)}
+#sky{position:absolute;inset:0;pointer-events:none;opacity:.7}
+.impact .wrap{position:relative}
+.impact .eyebrow{color:rgba(242,242,240,.6)}
+.impact em{color:#AFC0FF}
+.impact .lead{color:rgba(242,242,240,.8)}
+.imp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+.imp{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px}
+.imp b{display:block;font-size:52px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.imp span{display:block;font-weight:800;margin-top:10px}
+.imp p{margin:10px 0 0;font-size:14.5px;color:rgba(242,242,240,.7)}
+.imp.hl{background:var(--blue);border-color:var(--blue)}.imp.hl p{color:rgba(255,255,255,.85)}
+
+/* Tabla */
+.tk{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.16em;font-weight:700;color:var(--muted);text-transform:uppercase;margin:44px 0 14px}
+.tk:after{content:"";flex:1;height:1px;background:var(--line-2)}
+.teams{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.team{display:grid;grid-template-columns:56px 1fr 96px;gap:16px;padding:22px 24px;align-items:start;background:var(--paper);transition:background .15s}
+.team+.team{border-top:1px solid var(--line)}
+.team:hover{background:#FAFAF9}
+.team .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--bg);border:1px solid var(--line)}
+.team.first .n{background:var(--blue);color:#fff;border:0}
+.team .t{font-size:28px;font-weight:800;letter-spacing:-.035em;text-align:right}.team .t small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
+.team a{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}.team a:hover{color:var(--blue)}.team .people{margin-top:10px}
+.team .p{background:var(--bg)}
+.nota{color:var(--muted);font-size:14px;margin-top:20px}
+
+.rub{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.rub div{padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--paper)}
+.rub b{display:block;font-size:40px;font-weight:800;letter-spacing:-.04em;color:var(--blue);line-height:1}
+.rub span{display:block;margin-top:10px;font-weight:700;font-size:14.5px;color:var(--ink-2)}
+
+.thanks{margin:120px 0 56px;padding:72px 28px;border-radius:32px;text-align:center;background:
+  radial-gradient(50% 80% at 50% 0%,rgba(30,66,216,.22),transparent 70%),var(--paper);border:1px solid var(--line)}
+.thanks .big{font-size:36px;display:block;color:var(--blue)}
+.thanks h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.035em;margin:10px 0 12px;line-height:1.05}
+.thanks p{max-width:540px;margin:0 auto 28px;color:var(--muted);font-size:17px}
+
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13.5px;color:var(--muted);background:var(--paper)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+@media(max-width:900px){.hero-grid,.mi-grid,.win{grid-template-columns:1fr}.imp-grid{grid-template-columns:1fr 1fr}.rub{grid-template-columns:1fr 1fr}.nav-l{display:none}.hero-grid{gap:36px;padding-top:44px}.nav{margin-left:16px;margin-right:16px}}
+@media(max-width:520px){.imp-grid{grid-template-columns:1fr}.team{grid-template-columns:44px 1fr 64px;padding:18px 14px}.team .t{font-size:22px}.row .at{display:none}.card{padding:28px 22px}}
