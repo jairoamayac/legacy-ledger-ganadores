@@ -35,8 +35,7 @@
           <div><a href="https://github.com/${p.repo}" target="_blank" rel="noopener">${p.nombre}</a>
           <div class="people">${Object.entries(p.equipo).map(([u, c]) => chip(u, c)).join("")}</div></div>
           <div class="t">${Object.values(p.equipo).reduce((a, b) => a + b, 0)}<small>commits</small></div></div>`).join("") + "</div>")
-    .join("") +
-    `<div class="tk">TAMBIÉN CONSTRUYERON</div><div class="people">${Object.entries(participantes).map(([u, c]) => chip(u, c)).join("")}</div>`;
+    .join("");
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".p");
